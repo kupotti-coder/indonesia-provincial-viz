@@ -3495,7 +3495,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "6467ea39d756f296224a98a73b18aa24"
+      "checksum": "24ef3e66f1e7a2b0802f365650bc84fd"
     },
     "R/cross.R": {
       "checksum": "91fdded8abe968d0010e4208008b1068"
@@ -3507,10 +3507,16 @@
       "checksum": "a792b5c4ede422039cb9dd85f37bbfe5"
     },
     "R/indicator_matrix.R": {
-      "checksum": "7a24f44850a2d8ae74e5c0cfa0508eed"
+      "checksum": "4c7e6319dd8fbd320319f2e98d7ba388"
     },
     "www/province-arrow.js": {
       "checksum": "f27a5ef2911cda04ccd8ef26624f4ec2"
+    },
+    "www/indicator-guide.html": {
+      "checksum": "36a4b2a6c9a73e7f01749e6afb41b46e"
+    },
+    "www/indicators.css": {
+      "checksum": "8f1586d3477faf6c66c163bc3f0e3931"
     }
   },
   "users": null

@@ -1,7 +1,4 @@
 plot_indicator_matrix <- function(axes, palette, selected_x, selected_y) {
-  labels <- c(grdp_pc = "GRDP per capita", hdi = "HDI", poverty_rate_P0 = "Poverty rate",
-              improved_sanitation = "Sanitation", poor_people = "Poor population",
-              food_share = "Food share", gini = "Gini", poverty_gap_P1 = "Poverty gap")
   keys <- names(axes)
   colours <- biscale::bi_scale_fill(pal = palette, dim = 3)$palette(9)
   heat <- grDevices::colorRampPalette(c("#2166ac", "#f7f7f7", "#b35806"))(201)
@@ -9,7 +6,8 @@ plot_indicator_matrix <- function(axes, palette, selected_x, selected_y) {
   n <- length(keys)
   old <- graphics::par(no.readonly = TRUE)
   on.exit(graphics::par(old))
-  graphics::par(mfrow = c(n, n), oma = c(0, 6.6, 2, 0.5),
+  # HTML headings align with the full grid, including on narrow screens.
+  graphics::par(mfrow = c(n, n), oma = rep(0, 4),
                 mar = c(0.15, 0.15, 0.15, 0.15), xaxs = "r", yaxs = "r")
   for (i in seq_along(keys)) {
     y <- axes[[i]]
@@ -41,8 +39,6 @@ plot_indicator_matrix <- function(axes, palette, selected_x, selected_y) {
       selected <- (keys[j] == selected_x && keys[i] == selected_y) ||
                   (keys[j] == selected_y && keys[i] == selected_x)
       box(col = if (selected) "#d71920" else "grey80", lwd = if (selected) 4 else 0.6)
-      if (i == 1) mtext(labels[[keys[j]]], side = 3, line = 0.4, cex = 0.75)
-      if (j == 1) mtext(labels[[keys[i]]], side = 2, line = 0.4, las = 1, cex = 0.75)
     }
   }
 }

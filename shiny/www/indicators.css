@@ -1,0 +1,85 @@
+.matrix-scroll {
+  overflow-x: auto;
+}
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr);
+  grid-template-rows: auto 740px;
+  min-width: calc(10em + 800px);
+  font-size: 14px;
+  line-height: 1.25;
+}
+.matrix-columns, .matrix-rows {
+  display: grid;
+  font-weight: 600;
+}
+.matrix-columns {
+  grid-area: 1 / 2;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: end;
+  text-align: center;
+}
+.matrix-columns span {
+  padding: 0 3px 8px;
+  overflow-wrap: anywhere;
+}
+.matrix-rows {
+  grid-area: 2 / 1;
+  grid-auto-rows: 1fr;
+  align-items: center;
+  text-align: right;
+  padding-right: 12px;
+}
+.matrix-rows, .matrix-grid::before {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: white;
+}
+.matrix-grid::before {
+  content: "";
+  grid-area: 1 / 1;
+}
+#matrix_plot, .matrix-buttons {
+  grid-area: 2 / 2;
+  min-width: 0;
+}
+.matrix-buttons {
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  grid-template-rows: repeat(var(--size), 1fr);
+  z-index: 1;
+}
+.matrix-buttons button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.matrix-buttons button:hover, .matrix-buttons button:focus-visible {
+  outline: 2px solid #163d56;
+  outline-offset: -5px;
+}
+.indicator-guide {
+  margin: 32px auto;
+  max-width: 1200px;
+  line-height: 1.65;
+}
+.indicator-guide article {
+  border-top: 1px solid #d5dfe3;
+  padding: 12px 0;
+}
+.indicator-guide h4 {
+  color: #214961;
+  font-weight: 600;
+}
+.indicator-guide .languages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+}
+@media (max-width: 760px) {
+  .indicator-guide .languages { grid-template-columns: 1fr; }
+  .matrix-grid { font-size: 13px; }
+}
